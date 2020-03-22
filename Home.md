@@ -23,7 +23,7 @@
     <tr>
         <td>Attaluri, Lalith Chandra</td>
         <td>la4kf@mail.umkc.edu</td>
-        <td></td>
+        <td>LalithChandraAttaluri</td>
         <td>4</td>
         <td>Hive, Solr Usecase</td>
     </tr>
