@@ -28,6 +28,13 @@
         <td>Hive, Solr Usecase</td>
     </tr>
     <tr>
+        <td>Karumanchi, Pranitha Saroj</td>
+        <td>pkt59@mail.umkc.edu</td>
+        <td>pranithakarumanchi99</td>
+        <td>7</td>
+        <td></td>
+    </tr>
+    <tr>
         <td>Wolfe, Jonathan Andrew</td>
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
