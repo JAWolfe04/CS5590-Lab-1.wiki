@@ -18,7 +18,7 @@
         <td>ma96f@mail.umkc.edu</td>
         <td>acikgozmehmet</td>
         <td>1</td>
-        <td></td> 
+        <td>MapReduce Facebook Usecase</td> 
     </tr>
     <tr>
         <td>Attaluri, Lalith Chandra</td>
