@@ -99,6 +99,124 @@ Assume the friends are stored as Person->[List of Friends], our friends list is 
 
 
 # MapReduce Youtube Usecase
+## Objective:
+Implement MapReducealgorithm to perform analysis on Youtube dataset. Using the Youtube dataset perform some Analysis and draw out some insights like what are the top 10 rated videos on YouTube, who uploaded the most number of videos.
+
+#### Problem set 1
+Find out what are the top 5 categories with maximum number of videos uploaded.
+
+#### Problem set 2
+Find the top 10 rated videos on youtube.
+
+## Input:
+The input dataset is a dataset of youtube data found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/youtubedata.txt).  
+The data consists of rows of youtube video data separated by tabs and a different video for each row. There is no header in the dataset, the data may be incomplete with only the video ID in a row and each row consisting of:  
+* Column 1: Video ID of 11 characters.
+* Column 2: Uploader of the video.
+* Column 3: Interval between the day of establishment of Youtube and the date of uploading of the video.
+* Column 4: Category of the video.
+* Column 5: Length of the video.
+* Column 6: Number of views for the video.
+* Column 7: Rating on the video.
+* Column 8: Number of ratings given for the video.
+* Column 9: Number of comments done on the videos.
+* Column 10: Related video IDs with the uploaded video.
+
+The dataset was stored in hadoop with:
+```
+hadoop fs -mkdir /user/cloudera/Youtube
+hadoop fs -mkdir /user/cloudera/Youtube/Input
+hadoop fs -put /home/cloudera/youtubedata.txt /user/cloudera/Youtube/Input
+```
+![Import Dataset](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Import%20Data.png)
+
+## Approach:
+#### Problem set 1
+The source code for this problem set can be found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/YoutubeQ1/src/youtubeq1/YoutubeQ1.java). The challenge for this dataset involves mapping the categories to each video in the mapping stage then reducing them into a sum of videos in each category in the reduce stage and maintaining a list of the top 5 categories with the most videos.  
+
+The mapping stage is fairly straight forward with mapping each video's category to a video count of 1. The challenge arises from the fact that the dataset was tab delimited and some of the data is incomplete and does not have any values beyond a video ID. For such videos, they were filtered out by only writing those with the required info with the following code:
+```java
+public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+	String[] row = value.toString().split("\t");
+	if(row.length >= 4) {
+		context.write(new Text(row[3]), new IntWritable(1));
+	}
+}
+```
+
+The next challenge was to reduce the categories into a video count and rank them in the top 5 categories list if they have more than the categories already in the list. To maintain the list, a dynamic array was required to store the list in the reducer class:
+```java
+private ArrayList<String[]> topFiveCatagories = new ArrayList<String[]>();
+```
+
+The first action of the reducer was to count the videos with the same category. Once the count was finished, the category and count were either added to the list in order with addToArrayList method if the list was less than 5 categories or if the last item in the list had a lower count in which case the last item was dropped and the current category was inserted into the proper place:
+```java
+public void reduce(Text key, Iterable<IntWritable> values, Context context) throws IOException, InterruptedException {				
+	int sum = 0;
+	for(IntWritable value : values) {
+		sum += Integer.parseInt(value.toString());
+	}
+	
+	if(topFiveCatagories.size() < 5) {
+		addToArrayList(topFiveCatagories, key.toString(), sum);
+	} else if(Integer.parseInt(topFiveCatagories.get(4)[1]) < sum) {
+		topFiveCatagories.remove(4);
+		addToArrayList(topFiveCatagories, key.toString(), sum);
+	}
+}
+```
+
+The addToArrayList method was used to handle adding the data to a list and maintain the priority:
+```java
+private void addToArrayList(ArrayList<String[]> array, String key, int value) {
+	int index = 0;
+	while(index < array.size() && Integer.parseInt(array.get(index)[1]) > value) {
+		++index;
+	}
+	String[] video = {key, String.valueOf(value)};
+	array.add(index, video);
+}
+```
+
+Once all of the categories were reduced, the cleanup method is called to write the resulting list to the output:
+```java
+public void cleanup(Context context) throws IOException, InterruptedException {
+	for(String[] cat : topFiveCatagories) {
+		context.write(new Text(cat[0]), new IntWritable(Integer.parseInt(cat[1])));
+	}
+}
+```
+
+Once all of the coding was completed, the jar file was complied in eclipse and used in the cloudera terminal with:
+```
+hadoop jar YoutubeQ1.jar youtubeq1.YoutubeQ1 /user/cloudera/Youtube/Input /user/cloudera/Youtube/Output/Q1
+```
+![Run Problem Set 1](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Run%20mapreduce%20for%20question%201.png)
+
+#### Problem set 2
+The source code for this problem set can be found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/YoutubeQ2/src/youtubeq2/YoutubeQ2.java).
+```
+```
+
+## Output:
+* [Console Log](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/Part2Logs.txt) 
+* [Problem set 1 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/Q1Output.txt)
+* [Problem set 2 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/Q2Output.txt)
+    * The output of problem set 2 only reflects 10 of the videos with a 5 star rating. There are numerous 5 star out of 5 stars videos in the dataset.
+
+#### Problem set 1:  
+The output was printed to the console with:
+```
+hadoop fs -cat /user/cloudera/Youtube/Output/Q1/part-r-00000 | head -20
+```
+![Problem set 1 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Question%201%20Results.png)
+
+#### Problem set 2:  
+The output was printed to the console with:
+```
+hadoop fs -cat /user/cloudera/Youtube/Output/Q2/part-r-00000 | head -20
+```
+![Problem set 2 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Question%202%20Results.png)
 
 # Hive Usecase
 ## Objective:
