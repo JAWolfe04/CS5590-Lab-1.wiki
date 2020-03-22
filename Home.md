@@ -134,7 +134,7 @@ hadoop fs -put /home/cloudera/youtubedata.txt /user/cloudera/Youtube/Input
 #### Problem set 1
 The source code for this problem set can be found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/YoutubeQ1/src/youtubeq1/YoutubeQ1.java). The challenge for this dataset involves mapping the categories to each video in the mapping stage then reducing them into a sum of videos in each category in the reduce stage and maintaining a list of the top 5 categories with the most videos.  
 
-The mapping stage is fairly straight forward with mapping each video's category to a video count of 1. The challenge arises from the fact that the dataset was tab delimited and some of the data is incomplete and does not have any values beyond a video ID. For such videos, they were filtered out by only writing those with the required info with the following code:
+The mapping stage is fairly straight forward with mapping each video's category as a key to a video count of 1 for the value. The challenge arises from the fact that the dataset was tab delimited and some of the data is incomplete and does not have any values beyond a video ID. For such videos, they were filtered out by only writing those with the required info with the following code:
 ```java
 public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
 	String[] row = value.toString().split("\t");
@@ -144,7 +144,7 @@ public void map(Object key, Text value, Context context) throws IOException, Int
 }
 ```
 
-The next challenge was to reduce the categories into a video count and rank them in the top 5 categories list if they have more than the categories already in the list. To maintain the list, a dynamic array was required to store the list in the reducer class:
+The next challenge was to reduce the categories into a video count and rank them in the top 5 categories list if they have more than the categories already in the list. To maintain the list, a dynamic array was required to store the list of category and count pair in the reducer class:
 ```java
 private ArrayList<String[]> topFiveCatagories = new ArrayList<String[]>();
 ```
@@ -194,9 +194,72 @@ hadoop jar YoutubeQ1.jar youtubeq1.YoutubeQ1 /user/cloudera/Youtube/Input /user/
 ![Run Problem Set 1](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Run%20mapreduce%20for%20question%201.png)
 
 #### Problem set 2
-The source code for this problem set can be found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/YoutubeQ2/src/youtubeq2/YoutubeQ2.java).
+The source code for this problem set can be found [here](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/YoutubeQ2/src/youtubeq2/YoutubeQ2.java). The challenges for this problem set were very similar to that of the first problem set. The mapper needed to associate the rating with the video ID and the reducer created a list of the 10 top videos with the highest rating.
+
+In the mapping stage, all that needed to be done was to split each row into video data and separate each data entry by tab then pass along the key/value pair to the reducer. The video ID as the key and rating  as the value were passed along to the reducer. Any row without a rating was not passed to the reducer: 
+```java
+public void map(Object key, Text value, Context context)
+	throws IOException, InterruptedException {
+	String[] row = value.toString().split("\t");
+	if(row.length >= 7) {
+		context.write(new Text(row[0]), new FloatWritable(Float.parseFloat(row[6])));
+	}
+}
 ```
+
+In the reducer class, a dynamic array was used to hold the key/value pairing of the video ID and rating of the top 10 videos by rating in order:
+```java
+private ArrayList<String[]> topTenRatedVideos = new ArrayList<String[]>();
 ```
+
+Items were added in the same manner as described in problem set 1 with the method:
+```java
+private void addToArrayList(ArrayList<String[]> array, String key, float value) {
+	int index = 0;
+	while(index < array.size() && 
+		Float.parseFloat(array.get(index)[1])
+		> value) {
+		++index;
+	}
+	String[] video = {key, String.valueOf(value)};
+	array.add(index, video);
+}
+```
+
+The challenge of the reduce is to simply get the rating from the value for each video and either add it to the top 10 list if the list has less than 10 video or add the video to the list if it has a higher rating than the lowest rating while also removing the lowest rated and inserting the video in the appropriate place.
+```java
+public void reduce(Text key, Iterable<FloatWritable> values, Context context) throws IOException, InterruptedException {
+		
+	float rating = 0; 
+	
+	for(FloatWritable value : values) {
+		rating = Float.parseFloat(value.toString());
+	}
+	
+	if(topTenRatedVideos.size() < 10) {
+		addToArrayList(topTenRatedVideos, key.toString(), rating);
+	} else if(Float.parseFloat(topTenRatedVideos.get(9)[1]) 
+			< rating) {
+		topTenRatedVideos.remove(9);
+		addToArrayList(topTenRatedVideos, key.toString(), rating);
+	}
+}
+```
+
+Once the videos were all reduced into a top 10 list, the cleanup method is run and writes to the output the generated top 10 list.
+```java
+public void cleanup(Context context) throws IOException, InterruptedException {			
+	for(String[] video : topTenRatedVideos) {
+		context.write(new Text(video[0]), new FloatWritable(Float.parseFloat(video[1])));
+	}
+}
+```
+
+Once all of the coding was completed, the jar file was complied in eclipse and used in the cloudera terminal with:
+```
+hadoop jar YoutubeQ2.jar youtubeq2.YoutubeQ2 /user/cloudera/Youtube/Input /user/cloudera/Youtube/Output/Q2
+```
+![Run Problem Set 2](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Run%20mapreduce%20for%20question%202.png)
 
 ## Output:
 * [Console Log](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Sources/Part2Logs.txt) 
