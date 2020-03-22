@@ -11,24 +11,28 @@
         <th>Email</th>
         <th>Github ID</th>
         <th>Class ID</th>
+        <th>Contribution</th>
     </tr>
     <tr>
         <td>Acikgoz, Mehmet</td>
         <td>ma96f@mail.umkc.edu</td>
         <td>acikgozmehmet</td>
         <td>1</td>
+        <td></td> 
     </tr>
     <tr>
         <td>Attaluri, Lalith Chandra</td>
         <td>la4kf@mail.umkc.edu</td>
         <td></td>
         <td>4</td>
+        <td>Hive, Solr Usecase</td>
     </tr>
     <tr>
         <td>Wolfe, Jonathan Andrew</td>
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
         <td>17</td>
+        <td></td>
     </tr>
 </table>
 
