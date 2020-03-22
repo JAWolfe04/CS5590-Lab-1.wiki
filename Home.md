@@ -25,12 +25,6 @@
         <td>4</td>
     </tr>
     <tr>
-        <td>Karumanchi, Pranitha Saroj</td>
-        <td>pkt59@mail.umkc.edu</td>
-        <td></td>
-        <td>7</td>
-    </tr>
-    <tr>
         <td>Wolfe, Jonathan Andrew</td>
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
@@ -96,5 +90,142 @@ Assume the friends are stored as Person->[List of Friends], our friends list is 
 # MapReduce Youtube Usecase
 
 # Hive Usecase
+## Objective:
+Take any of the datasets given and write 10 queries in hive. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
+## Tools Used
+* Cloudera
+* Command line interface
+* Hive in cloudera
+* Superhero dataset
+## Data Set
+Super heroes data set had been extracted from below URL
+ https://www.kaggle.com/claudiodavi/superhero-set/data
+## Approach:
+First we create the hive table which with table name heros and the complex datatypes I used here are array and float. after creating table , load the dataset into the table and below is the snippet which shows the command.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/Table_description.PNG)
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/data_import.PNG)
+
+### Query 1:
+Query which displays the names with their height sum and are grouped by name.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/Query1.PNG)
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query1_output.PNG)
+
+### Query 2;
+In this query pattern matching is done.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query2.PNG)
+
+### Query 3:
+Query to show the max weight of the alignments given in the dadtaset and grouped by alignment.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/Query3.PNG)
+
+### Query 4:
+Query to display the id and gender of the particular data given.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query4.PNG)
+
+### Query 5:
+Query to show the count of the gender of female who have the a particular haircolor and is grouped by haircolor.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query5.PNG)
+
+### Query 6:
+Query selecting a substring from the name column where built in function is used.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query6.PNG)
+
+### Query 7:
+Query which shows the distinct function whic is ued upon the name where it identifies all unique names.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query7.PNG)
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query7_output.PNG)
+
+### Query 8:
+Query which displays the publishers which match the hair color black.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query8.PNG)
+
+### Query 9:
+Query which shows the avg of the weight for the gender male and is grouped by gender.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query9.PNG)
+
+### Query 10:
+Query which shows the publishers and concatenate the haircolor and height where haircolor should not remain empty from the hero table.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query10.PNG)
 
 # Solr Usecase
+## Objective:
+Take any of the datasets given and write 10 queries in Solr. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
+## Tools Used:
+* Cloudera
+* Command line interface
+* Solr in cloudera
+* Super Heroes Dataset
+## Approach:
+First a core is created and given name and the schema the xml file is edited as present in the fields present in the table. A collection is again created and The following screenshot shows that.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_configuration.PNG)
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/solr_schema.PNG)
+
+Then we need to open the Solr and paste the heros data into the documents space and change the file into CSV and the data is successful, A success message is displayed on the side.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_data_import.PNG)
+
+### Query 1:
+Query that displays Proximity search.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query1.PNG)
+
+### Query 2:
+Query that shows the eyecolour is blue and race can contain human or blond.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query2.PNG)
+
+### Query 3:
+In this query AND and NOT operators used.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query3.PNG)
+
+### Query 4:
+Query that displays the skincolor which is empty.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query4.PNG)
+
+### Query 5:
+Query that shows which have the same height and weight.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query5.PNG)
+
+### Query 6:
+Caret symbol is used by the boosting factoR and higher the boosting number and The most near retrieved rows are showed.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query6.PNG)
+
+### Query 7:
+In this query OR and NOT operators used.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query7.PNG)
+
+### Query 8:
+Query that list rows where range of height is given but not the the name.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query8.PNG)
+
+### Query 9:
+Query that list range of weights.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query9.PNG)
+
+### Query 10:
+Query that shows Proximity of the publisher
+
+![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
