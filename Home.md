@@ -97,6 +97,11 @@ Assume the friends are stored as Person->[List of Friends], our friends list is 
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/question1/Documentation/mr4.png)
 
+### Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
+<!--Replace the ***Video ID*** with your youtube video ID
+e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
+-->
 
 # MapReduce Youtube Usecase
 ## Objective:
@@ -281,6 +286,9 @@ hadoop fs -cat /user/cloudera/Youtube/Output/Q2/part-r-00000 | head -20
 ```
 ![Problem set 2 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Question%202%20Results.png)
 
+## Youtube Video:
+[![Part 2 Demonstration](https://img.youtube.com/vi/zXVSVpHTsCs/0.jpg)](https://www.youtube.com/watch?v=zXVSVpHTsCs)
+
 # Hive Usecase
 ## Objective:
 Take any of the datasets given and write 10 queries in hive. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
@@ -353,6 +361,12 @@ Query which shows the publishers and concatenate the haircolor and height where 
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query10.PNG)
 
+## Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
+<!--Replace the ***Video ID*** with your youtube video ID
+e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
+-->
+
 # Solr Usecase
 ## Objective:
 Take any of the datasets given and write 10 queries in Solr. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
@@ -421,3 +435,9 @@ Query that list range of weights.
 Query that shows Proximity of the publisher
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
+
+## Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
+<!--Replace the ***Video ID*** with your youtube video ID
+e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
+-->
