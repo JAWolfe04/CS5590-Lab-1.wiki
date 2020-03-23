@@ -47,6 +47,8 @@
 
 **Finding Facebook common friends**:
 
+[Please feel free to click on the link to watch the implementation](https://drive.google.com/open?id=1yQnJuYCDNsgj8OaaiXGeWnowywPaju0F)
+
 Facebook has a list of friends (note that friends are a bi-directional thing on Facebook. If I'm your friend, you're mine). They also have lots of disk space and they serve hundreds of millions of requests every day. They've decided to pre-compute calculations when they can to reduce the processing time of requests. One common processing request is the "You and Joe have 230 friends in common" feature. When you visit someone's profile, you see a list of friends that you have in common. We're going to use MapReduce so that we can calculate everyone's common friends.
 
 
@@ -441,3 +443,5 @@ Query that shows Proximity of the publisher
 <!--Replace the ***Video ID*** with your youtube video ID
 e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
 -->
+
+[Please feel free to click to download and watch the implementation of Hadoop Map-Reduce Algorithm for finding Facebook mutual friends-Mehmet Acikgoz](https://drive.google.com/open?id=1yQnJuYCDNsgj8OaaiXGeWnowywPaju0F)
