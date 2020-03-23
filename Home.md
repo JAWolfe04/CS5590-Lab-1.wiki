@@ -97,7 +97,7 @@ Assume the friends are stored as Person->[List of Friends], our friends list is 
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/question1/Documentation/mr4.png)
 
-### Youtube Video
+### Youtube Video (Facebook Usecase)
 [![Video Demonstration](https://img.youtube.com/vi/4MLZ5-0Pmpo/0.jpg)](https://www.youtube.com/watch?v=4MLZ5-0Pmpo)
 
 # MapReduce Youtube Usecase
@@ -283,7 +283,7 @@ hadoop fs -cat /user/cloudera/Youtube/Output/Q2/part-r-00000 | head -20
 ```
 ![Problem set 2 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Question%202%20Results.png)
 
-## Youtube Video:
+## Youtube Video (Youtube Usecase)
 [![Part 2 Demonstration](https://img.youtube.com/vi/ByFJSyxcC-Q/0.jpg)](https://www.youtube.com/watch?v=ByFJSyxcC-Q)
 
 # Hive Usecase
@@ -430,5 +430,5 @@ Query that shows Proximity of the publisher
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
 
-## Youtube Video
+## Youtube Video (Hive and Solr)
 [![Video Demonstration](https://img.youtube.com/vi/ymU2oNG_af8/0.jpg)](https://www.youtube.com/watch?v=ymU2oNG_af8)
