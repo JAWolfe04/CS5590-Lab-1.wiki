@@ -287,7 +287,7 @@ hadoop fs -cat /user/cloudera/Youtube/Output/Q2/part-r-00000 | head -20
 ![Problem set 2 Output](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Question2/Documentation/Question%202%20Results.png)
 
 ## Youtube Video:
-[![Part 2 Demonstration](https://img.youtube.com/vi/zXVSVpHTsCs/0.jpg)](https://www.youtube.com/watch?v=zXVSVpHTsCs)
+[![Part 2 Demonstration](https://img.youtube.com/vi/ByFJSyxcC-Q/0.jpg)](https://www.youtube.com/watch?v=ByFJSyxcC-Q)
 
 # Hive Usecase
 ## Objective:
