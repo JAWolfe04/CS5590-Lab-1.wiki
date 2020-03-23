@@ -361,74 +361,7 @@ Query which shows the publishers and concatenate the haircolor and height where 
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query10.PNG)
 
-# Solr Usecase
-## Objective:
-Take any of the datasets given and write 10 queries in Solr. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
-## Tools Used:
-* Cloudera
-* Command line interface
-* Solr in cloudera
-* Super Heroes Dataset
-## Approach:
-First a core is created and given name and the schema the xml file is edited as present in the fields present in the table. A collection is again created and The following screenshot shows that.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_configuration.PNG)
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/solr_schema.PNG)
-
-Then we need to open the Solr and paste the heros data into the documents space and change the file into CSV and the data is successful, A success message is displayed on the side.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_data_import.PNG)
-
-### Query 1:
-Query that displays Proximity search.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query1.PNG)
-
-### Query 2:
-Query that shows the eyecolour is blue and race can contain human or blond.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query2.PNG)
-
-### Query 3:
-In this query AND and NOT operators used.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query3.PNG)
-
-### Query 4:
-Query that displays the skincolor which is empty.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query4.PNG)
-
-### Query 5:
-Query that shows which have the same height and weight.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query5.PNG)
-
-### Query 6:
-Caret symbol is used by the boosting factoR and higher the boosting number and The most near retrieved rows are showed.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query6.PNG)
-
-### Query 7:
-In this query OR and NOT operators used.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query7.PNG)
-
-### Query 8:
-Query that list rows where range of height is given but not the the name.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query8.PNG)
-
-### Query 9:
-Query that list range of weights.
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query9.PNG)
-
-### Query 10:
-Query that shows Proximity of the publisher
-
-![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
-
-## Youtube Video (Hive and Solr)
+## Youtube Video (Hive/Solr)
 [![Video Demonstration](https://img.youtube.com/vi/ymU2oNG_af8/0.jpg)](https://www.youtube.com/watch?v=ymU2oNG_af8)
+
+# Solr Usecase
