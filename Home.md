@@ -47,8 +47,6 @@
 
 **Finding Facebook common friends**:
 
-[Please feel free to click on the link to watch the implementation](https://drive.google.com/open?id=1yQnJuYCDNsgj8OaaiXGeWnowywPaju0F)
-
 Facebook has a list of friends (note that friends are a bi-directional thing on Facebook. If I'm your friend, you're mine). They also have lots of disk space and they serve hundreds of millions of requests every day. They've decided to pre-compute calculations when they can to reduce the processing time of requests. One common processing request is the "You and Joe have 230 friends in common" feature. When you visit someone's profile, you see a list of friends that you have in common. We're going to use MapReduce so that we can calculate everyone's common friends.
 
 
@@ -291,14 +289,17 @@ hadoop fs -cat /user/cloudera/Youtube/Output/Q2/part-r-00000 | head -20
 # Hive Usecase
 ## Objective:
 Take any of the datasets given and write 10 queries in hive. We need to write both complex and innovative queries. Use built-in functions in your queries and Complex queries are used for Solr queries.
+
 ## Tools Used
 * Cloudera
 * Command line interface
 * Hive in cloudera
 * Superhero dataset
+
 ## Data Set
 Super heroes data set had been extracted from below URL
  https://www.kaggle.com/claudiodavi/superhero-set/data
+
 ## Approach:
 First we create the hive table which with table name heros and the complex datatypes I used here are array and float. after creating table , load the dataset into the table and below is the snippet which shows the command.
 
@@ -359,12 +360,6 @@ Query which shows the avg of the weight for the gender male and is grouped by ge
 Query which shows the publishers and concatenate the haircolor and height where haircolor should not remain empty from the hero table.
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Hive/Documentation/query10.PNG)
-
-## Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
-<!--Replace the ***Video ID*** with your youtube video ID
-e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
--->
 
 # Solr Usecase
 ## Objective:
@@ -436,9 +431,4 @@ Query that shows Proximity of the publisher
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
 
 ## Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
-<!--Replace the ***Video ID*** with your youtube video ID
-e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
---> 
-## Youtube video for Hive and Solr Usercase:
-https://youtu.be/ymU2oNG_af8
+[![Video Demonstration](https://img.youtube.com/vi/ymU2oNG_af8/0.jpg)](https://www.youtube.com/watch?v=ymU2oNG_af8)
