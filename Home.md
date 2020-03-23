@@ -439,4 +439,6 @@ Query that shows Proximity of the publisher
 [![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
 <!--Replace the ***Video ID*** with your youtube video ID
 e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
--->
+--> 
+## Youtube video for Hive and Solr Usercase:
+https://youtu.be/ymU2oNG_af8
