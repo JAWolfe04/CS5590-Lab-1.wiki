@@ -433,4 +433,5 @@ Query that shows Proximity of the publisher
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/Lab1%20-%20Question%203/Solr/Documentation/Solr_query10.PNG)
 
 ## Youtube Video (Hive/Solr)
+Video by Lalith Chandra Attaluri and covers both Hive and Solr.
 [![Video Demonstration](https://img.youtube.com/vi/ymU2oNG_af8/0.jpg)](https://www.youtube.com/watch?v=ymU2oNG_af8)
