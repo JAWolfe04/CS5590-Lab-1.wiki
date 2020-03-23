@@ -25,14 +25,14 @@
         <td>la4kf@mail.umkc.edu</td>
         <td>LalithChandraAttaluri</td>
         <td>4</td>
-        <td>Hive, Solr Usecase</td>
+        <td>Hive Usecase</td>
     </tr>
     <tr>
         <td>Karumanchi, Pranitha Saroj</td>
         <td>pkt59@mail.umkc.edu</td>
         <td>pranithakarumanchi99</td>
         <td>7</td>
-        <td></td>
+        <td>Solr Usecase</td>
     </tr>
     <tr>
         <td>Wolfe, Jonathan Andrew</td>
