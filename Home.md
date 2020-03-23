@@ -100,10 +100,7 @@ Assume the friends are stored as Person->[List of Friends], our friends list is 
 ![](https://github.com/JAWolfe04/CS5590-Lab-1/blob/master/question1/Documentation/mr4.png)
 
 ### Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/***Video ID***/0.jpg)](https://www.youtube.com/watch?v=***Video ID***)
-<!--Replace the ***Video ID*** with your youtube video ID
-e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
--->
+[![Video Demonstration](https://img.youtube.com/vi/4MLZ5-0Pmpo/0.jpg)](https://www.youtube.com/watch?v=4MLZ5-0Pmpo)
 
 # MapReduce Youtube Usecase
 ## Objective:
@@ -443,5 +440,3 @@ Query that shows Proximity of the publisher
 <!--Replace the ***Video ID*** with your youtube video ID
 e.g https://www.youtube.com/watch?v=zXVSVpHTsCs       zXVSVpHTsCs is the video ID
 -->
-
-[Please feel free to click to download and watch the implementation of Hadoop Map-Reduce Algorithm for finding Facebook mutual friends-Mehmet Acikgoz](https://drive.google.com/open?id=1yQnJuYCDNsgj8OaaiXGeWnowywPaju0F)
